@@ -1,0 +1,23 @@
+/* Ten30 self-hosted display font — Fredoka (SIL OFL 1.1, see fonts/OFL.txt).
+   Static latin instances, woff2 only, font-display: swap. No CDN references. */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/fredoka-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/fredoka-latin-500-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/fredoka-latin-600-normal.woff2) format('woff2');
+}

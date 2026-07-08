@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Ten30: Learning Quizzes — five quick learning games for iOS</title>
+<meta name="description" content="Ten30: Learning Quizzes is on the App Store — five quick games: math, spelling, geography, vocabulary and science. Free, no account needed, ages 4+.">
+<meta name="apple-itunes-app" content="app-id=6779252053">
+<meta name="theme-color" content="#101018">
+
+<!-- Social cards. Absolute URLs assume this repo's GitHub Pages host;
+     update the two ten30-demo-poster.jpg URLs and og:url if the site moves
+     to a custom domain. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ten30: Learning Quizzes — five quick learning games for iOS">
+<meta property="og:description" content="Ten30: Learning Quizzes is on the App Store — five quick games: math, spelling, geography, vocabulary and science. Free, no account needed, ages 4+.">
+<meta property="og:url" content="https://favorinvesting-star.github.io/ten30-privacy/ten30-ios.html">
+<meta property="og:image" content="https://favorinvesting-star.github.io/ten30-privacy/ten30-demo-poster.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="1280">
+<meta property="og:image:alt" content="Ten30 home screen with the five game cards on a dark background">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ten30: Learning Quizzes — five quick learning games for iOS">
+<meta name="twitter:description" content="Ten30: Learning Quizzes is on the App Store — five quick games: math, spelling, geography, vocabulary and science. Free, no account needed, ages 4+.">
+<meta name="twitter:image" content="https://favorinvesting-star.github.io/ten30-privacy/ten30-demo-poster.jpg">
+
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    /* Sourced from the existing Ten30 pages (index.html / support.html) */
+    --accent:#5b6cff;      /* brand indigo — glow, links, focus */
+    --radius:12px;         /* card radius used across Ten30 pages */
+    /* Dark-theme derivations of the pages' ink tokens (--ink:#1a1a24) */
+    --bg:#101018;
+    --card:#1a1a24;        /* = the pages' --ink, used here as the card surface */
+    --line:#2a2a38;
+    --text:#f2f2f7;
+    --muted:#a2a2b0;
+    /* PLACEHOLDER game accents — swap each for the exact in-app value.
+       Order: Math, Spelling, Geography, Vocabulary, Science. */
+    --math:#5cb3ff;        /* placeholder blue */
+    --spelling:#ff8fc2;    /* placeholder pink */
+    --geography:#74e39a;   /* placeholder green */
+    --vocabulary:#bca7ff;  /* placeholder lavender */
+    --science:#ffb68c;     /* placeholder peach */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px; margin:0 auto; padding:3rem 1.25rem 2.5rem;}
+  section{margin:3.25rem 0;}
+  a{color:var(--accent);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px;}
+
+  /* Hero */
+  .hero{text-align:center; margin-top:0;}
+  .eyebrow{color:var(--muted); font-size:.95rem; letter-spacing:.02em; margin:0 0 1.4rem;}
+  .clock{display:block; margin:0 auto .9rem; filter:drop-shadow(0 0 14px rgba(91,108,255,.55));}
+  .wordmark{
+    font-family:'Fredoka',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:600; font-size:clamp(2.9rem,11vw,4rem); letter-spacing:.06em;
+    margin:0; line-height:1.1; color:#fff;
+    text-shadow:0 0 10px rgba(91,108,255,.85), 0 0 28px rgba(91,108,255,.5), 0 0 60px rgba(91,108,255,.3);
+    animation:breathe 5s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{text-shadow:0 0 10px rgba(91,108,255,.85), 0 0 28px rgba(91,108,255,.5), 0 0 60px rgba(91,108,255,.3);}
+    50%{text-shadow:0 0 14px rgba(91,108,255,1), 0 0 40px rgba(91,108,255,.65), 0 0 80px rgba(91,108,255,.4);}
+  }
+  .tagline{
+    font-family:'Fredoka',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:500; font-size:1.35rem; margin:.9rem 0 .4rem; color:var(--text);
+  }
+  .sub{color:var(--muted); margin:0 auto 1.8rem; max-width:34rem;}
+  .badge-link{display:inline-block; line-height:0;}
+  .badge-link img{height:60px; width:auto;}
+
+  /* Demo */
+  .demo{text-align:center;}
+  .phone{
+    width:min(300px,80vw); margin:0 auto; padding:12px; background:#07070c;
+    border:1px solid var(--line); border-radius:40px;
+    box-shadow:0 0 32px rgba(91,108,255,.22), 0 18px 44px rgba(0,0,0,.55);
+  }
+  .phone video{display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:28px; background:#000;}
+  .demo-toggle{
+    margin-top:1rem; min-height:44px; min-width:44px; padding:.55rem 1.2rem;
+    background:none; border:1px solid var(--line); border-radius:999px;
+    color:var(--muted); font:inherit; font-size:.95rem; cursor:pointer;
+  }
+  .demo-toggle:hover{color:var(--text); border-color:var(--muted);}
+
+  /* Games */
+  h2{
+    font-family:'Fredoka',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:500; font-size:1.45rem; margin:0 0 1rem; text-align:center;
+  }
+  .games{display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem; list-style:none; margin:0; padding:0;}
+  @media (min-width:640px){.games{grid-template-columns:repeat(5,1fr);}}
+  @media (max-width:480px){.games{grid-template-columns:1fr;}}
+  .game{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    border-left:5px solid var(--g); padding:.95rem 1rem;
+    font-family:'Fredoka',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:500; font-size:1.05rem; color:var(--g);
+  }
+  .game-note{text-align:center; color:var(--muted); margin:1rem 0 0; font-size:.98rem;}
+
+  /* Trust row */
+  .chips{display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; list-style:none; margin:0; padding:0;}
+  .chips li{
+    border:1px solid var(--line); background:var(--card); border-radius:999px;
+    padding:.45rem 1rem; font-size:.95rem; color:var(--text);
+  }
+
+  /* Android beta */
+  .android{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:1.5rem 1.4rem; text-align:center;
+  }
+  .android h2{margin-bottom:.3rem;}
+  .android p{color:var(--muted); margin:.2rem 0 1.1rem;}
+  .btn{
+    display:inline-block; min-height:44px; padding:.7rem 1.5rem;
+    border:1px solid var(--accent); border-radius:999px;
+    color:var(--text); text-decoration:none; font-weight:600;
+    box-shadow:0 0 16px rgba(91,108,255,.25);
+  }
+  .btn:hover{background:rgba(91,108,255,.14);}
+
+  footer{
+    margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--line);
+    color:var(--muted); font-size:.92rem; text-align:center;
+  }
+  footer p{margin:.35rem 0;}
+  footer a{display:inline-block; padding:.7rem .5rem; margin:-.45rem 0;}
+
+  @media (prefers-reduced-motion: reduce){
+    .wordmark{animation:none;}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Now on the App Store</p>
+    <svg class="clock" width="88" height="88" viewBox="0 0 96 96" aria-hidden="true">
+      <circle cx="48" cy="48" r="42" fill="none" stroke="#3a3a4e" stroke-width="4"/>
+      <g fill="#6c6c82">
+        <circle cx="48" cy="12" r="2.4"/><circle cx="84" cy="48" r="2.4"/>
+        <circle cx="48" cy="84" r="2.4"/><circle cx="12" cy="48" r="2.4"/>
+        <circle cx="66" cy="16.8" r="1.7"/><circle cx="79.2" cy="30" r="1.7"/>
+        <circle cx="79.2" cy="66" r="1.7"/><circle cx="66" cy="79.2" r="1.7"/>
+        <circle cx="30" cy="79.2" r="1.7"/><circle cx="16.8" cy="66" r="1.7"/>
+        <circle cx="16.8" cy="30" r="1.7"/><circle cx="30" cy="16.8" r="1.7"/>
+      </g>
+      <line x1="48" y1="48" x2="34.5" y2="34.5" stroke="#f2f2f7" stroke-width="5" stroke-linecap="round"/>
+      <line x1="48" y1="48" x2="48" y2="74" stroke="#5b6cff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="48" cy="48" r="3.5" fill="#f2f2f7"/>
+    </svg>
+    <h1 class="wordmark" aria-label="Ten30: Learning Quizzes">TEN30</h1>
+    <p class="tagline">Five games. Pick where to play.</p>
+    <p class="sub">Quick quiz rounds for kids on a 10:30 clockface — ten questions, thirty seconds a round.</p>
+    <a class="badge-link" href="https://apps.apple.com/app/id6779252053">
+      <img src="badge-download-on-the-app-store.svg" alt="Download on the App Store" height="60" width="180">
+    </a>
+  </section>
+
+  <section class="demo">
+    <div class="phone">
+      <video id="demo-video" autoplay muted loop playsinline preload="auto"
+             poster="ten30-demo-poster.jpg" width="720" height="1280"
+             aria-label="Seven-second demo of Ten30 gameplay">
+        <source src="ten30-demo-web.mp4" type="video/mp4">
+      </video>
+    </div>
+    <button id="demo-toggle" class="demo-toggle" type="button">Pause demo</button>
+  </section>
+
+  <section>
+    <h2>Pick a game</h2>
+    <ul class="games">
+      <li class="game" style="--g:var(--math)">Math</li>
+      <li class="game" style="--g:var(--spelling)">Spelling</li>
+      <li class="game" style="--g:var(--geography)">Geography</li>
+      <li class="game" style="--g:var(--vocabulary)">Vocabulary</li>
+      <li class="game" style="--g:var(--science)">Science</li>
+    </ul>
+    <p class="game-note">Every game plays the same way: ten questions, thirty seconds each round.</p>
+  </section>
+
+  <section aria-label="App facts">
+    <ul class="chips">
+      <li>Free</li>
+      <li>No account needed</li>
+      <li>Ages 4+</li>
+      <li>No ads</li>
+    </ul>
+  </section>
+
+  <section class="android">
+    <h2>On Android?</h2>
+    <p>The beta needs testers.</p>
+    <a class="btn" href="https://ten-30.netlify.app/">Join the Android beta</a>
+  </section>
+
+  <footer>
+    <p><a href="mailto:Ten30support@gmail.com">Ten30support@gmail.com</a> · <a href="./">Privacy policy</a></p>
+    <p>© 2026 Ten30</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var v = document.getElementById('demo-video');
+  var btn = document.getElementById('demo-toggle');
+  if (!v || !btn) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    v.removeAttribute('autoplay');
+    v.removeAttribute('loop');
+    v.pause();
+  }
+  function setLabel() { btn.textContent = v.paused ? 'Play demo' : 'Pause demo'; }
+  btn.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
+  v.addEventListener('play', setLabel);
+  v.addEventListener('pause', setLabel);
+  v.addEventListener('ended', setLabel);
+  setLabel();
+})();
+</script>
+</body>
+</html>
